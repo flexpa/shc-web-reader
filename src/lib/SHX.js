@@ -358,7 +358,15 @@ async function fetchSHLContent(file) {
   if (file.embedded) return(file.embedded);
 
   const response = await fetch(file.location);
+  throwIfTurnedOff(response);
   return(response.text());
+}
+
+// 410 is a link that was revoked, expired, or whose owner disconnected their records
+function throwIfTurnedOff(response) {
+  if (response.status === 404 || response.status === 410) {
+	throw new Error("This link no longer works. Ask the person who shared it for a new one.");
+  }
 }
 
 async function fetchSHLManifest(shlPayload, passcode) {
@@ -391,9 +399,7 @@ async function fetchSHLManifest(shlPayload, passcode) {
     throw new PasscodeError(`Passcode incorrect. ${remainingAttempts} ${attemptText} remaining.`);
   }
 
-  if (response.status === 404) {
-    throw new Error("The SHL is no longer active.");
-  }
+  throwIfTurnedOff(response);
 
   if (response.status !== 200) {
 	throw new Error(`Manifest: ${response.status}`);
