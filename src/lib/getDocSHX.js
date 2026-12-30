@@ -32,8 +32,10 @@ export default async function getDocSHX(fhir, doc) {
 
 async function scanPdf(doc, base64) {
   
-  const PdfjsLib = await import('pdfjs-dist/build/pdf');
-  const PdfjsWorker = await import('pdfjs-dist/build/pdf.worker.entry');
+  // Served as its own file: bundling it writes the build folder's path into the output
+  const PdfjsUrl = new URL('pdfjs-dist/legacy/build/pdf.min.mjs', import.meta.url).toString();
+  const PdfjsLib = await import(/* webpackIgnore: true */ PdfjsUrl);
+  const PdfjsWorker = new URL('pdfjs-dist/legacy/build/pdf.worker.min.mjs', import.meta.url).toString();
 
   return(await _scanPdf(doc, base64, PdfjsLib, PdfjsWorker));
 }
@@ -44,7 +46,7 @@ async function _scanPdf(doc, base64, PdfjsLib, PdfjsWorker) {
   const ctx = canvas.getContext('2d');
 
   PdfjsLib.GlobalWorkerOptions.workerSrc = PdfjsWorker;
-  const pdf = await PdfjsLib.getDocument(b64_to_arr(base64)).promise;
+  const pdf = await PdfjsLib.getDocument({ data: b64_to_arr(base64) }).promise;
 
   // only check first 2 pages of PDF (front or back of card)
   const pageCountMax = 2;

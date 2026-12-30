@@ -1,0 +1,23 @@
+{
+  "directory": "https://shc.flexpa.com/directory.json",
+  "time": "2025-07-29T00:00:00Z",
+  "issuerInfo": [{
+    "issuer": {
+      "iss": "https://api-test.flexpa.com",
+      "name": "Flexpa",
+      "website": "https://www.flexpa.com"
+    },
+    "keys": [
+      {
+        "crv": "P-256",
+        "kty": "EC",
+        "x": "rj3N2ddT_2dILCLjv_QCNVXHXV4PJrnabJ43Me7St_I",
+        "y": "THgvHYwfRgYNQROwKv8SoEepnD5AWbfuXaybXa64Ibc",
+        "kid": "mUxxEvnVIdurCal_lbpvJLWYiwaZKEScbrB_croYFjc",
+        "use": "sig",
+        "alg": "ES256"
+      }
+    ],
+    "lastRetrieved": "2025-07-29T00:00:00Z"
+  }]
+}

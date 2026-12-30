@@ -3,7 +3,7 @@
 // https://github.com/zeevo/react-fhirclient under MIT license
 
 import React, { useState, useEffect } from 'react';
-import FHIR from 'fhirclient';
+import FHIR from 'fhirclient/browser';
 
 const OptionalFhirContext = React.createContext(undefined);
 
