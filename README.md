@@ -19,6 +19,12 @@ Build a static version of the app using `npm run build`. The resulting files in
 required. I've been copying it up to Azure Blob Storage with the command `azcopy
 sync ./build STORAGE_URL --recursive`.
 
+The `build` folder holds everything a deployment needs. The settings that differ
+between deployments are the trusted issuer directories in `src/lib/defaults.js`
+and `public/registry.json`, which lists the issuer keys served by this site. If
+the site also hosts files that are not in this repository, copy the new build
+over the old one without deleting extra files.
+
 # Usage
 
 To use the app standalone, just enter the URL into a browser. To embed in an EHR
@@ -82,7 +88,7 @@ tabs. It decodes and verifies the string using
 [smart-health-card-decoder](https://github.com/smart-on-fhir/smart-health-card-decoder)
 and displays the resulting data (or an error).
 
-At this time the tab is only showing FHIR data; this is up for implementation next.
+Each resource is displayed with [fhir-react](https://github.com/1uphealth/fhir-react).
 
 # Implementation Notes
 

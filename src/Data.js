@@ -5,13 +5,13 @@ import { useOptionalFhir } from './OptionalFhir';
 import { verifySHX, SHX_STATUS_NEED_PASSCODE, SHX_STATUS_OK  } from './lib/SHX.js';
 import { saveDivToPdfFile, saveDivToFHIR, downloadBundleToJSON } from './lib/saveDiv.js';
 import { getDeferringCodeRenderer } from './lib/codes.js';
-import * as res from './lib/resources.js';
 import ValidationInfo from './ValidationInfo.js';
 import WrongPatientWarning from './WrongPatientWarning.js';
 
-import Coverage from './Coverage.js';
-import ImmunizationHistory from './ImmunizationHistory.js'
-import PatientSummary from './PatientSummary.js';
+import { FhirResource, fhirVersions } from 'fhir-react';
+
+import 'fhir-react/build/style.css';
+import 'fhir-react/build/bootstrap-reboot.min.css';
 
 export default function Data({ shx }) {
 
@@ -96,27 +96,15 @@ export default function Data({ shx }) {
 	let elt = undefined;
 
 	if (organized) {
-
-	  switch (organized.typeInfo.btype) {
-
-	    case res.BTYPE_COVERAGE:
-		  elt = <Coverage organized={ organized } dcr={ dcr } />;
-		  break;
-
-	    case res.BTYPE_PS:
-		  elt = <PatientSummary organized={ organized } dcr={ dcr } />;
-		  break;
-
-	    case res.BTYPE_IMMUNIZATION:
-		  elt = <ImmunizationHistory organized={ organized } dcr={ dcr } />;
-		  break;
-
-		// >>> ADD MORE RENDERERS HERE <<<
-
-	    default:
-		  elt = <pre><code>{JSON.stringify(bundle.fhir, null, 2)}</code></pre>;
-		  break;
-	  }
+	  elt = (
+		<div style={{ maxWidth: '100%' }}>
+		  { bundle.fhir.entry.map((entry, index) => (
+			<div key={index}>
+			  <FhirResource fhirResource={entry.resource} fhirVersion={fhirVersions.R4} />
+			</div>
+		  )) }
+		</div>
+	  );
 	}
 
 	return(
